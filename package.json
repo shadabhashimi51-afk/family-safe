@@ -1,0 +1,88 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Data MB Internet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071629;color:white;text-align:center}
+header{padding:30px 15px;background:#102d4d}
+h1{color:#35e0a1}
+button{border:0;border-radius:12px;padding:13px 22px;margin:8px;font-size:16px;cursor:pointer}
+.lang{background:#35e0a1;color:#071629}
+.card{background:#123456;margin:20px auto;padding:25px;border-radius:18px;max-width:500px}
+.card h2{color:#35e0a1}
+p{line-height:2}
+a{color:#35e0a1}
+footer{padding:25px;color:#bbb}
+</style>
+</head>
+<body>
+<header>
+<h1>Free Data MB Internet</h1>
+<p id="subtitle">دنیای اینترنت و خدمات آنلاین</p>
+<button class="lang" onclick="setLang('fa')">دری</button>
+<button class="lang" onclick="setLang('en')">English</button>
+</header>
+
+<main>
+<div class="card">
+<h2 id="welcome">به سایت ما خوش آمدید!</h2>
+<p id="description">اینجا می‌توانید معلومات بسته‌های اینترنت و خدمات آنلاین را مشاهده کنید.</p>
+</div>
+
+<div class="card">
+<h2 id="packages">بسته‌های اینترنت</h2>
+<p id="packageText">معلومات بسته‌ها و پیشنهادهای اینترنتی به‌زودی اضافه می‌شود.</p>
+</div>
+
+<div class="card">
+<h2 id="free">اینترنت رایگان</h2>
+<p id="freeText">برای دریافت اینترنت رایگان، پیشنهادها و شرایط اپراتورهای مخابراتی را بررسی کنید.</p>
+</div>
+
+<div class="card">
+<h2 id="contact">تماس با ما</h2>
+<p id="contactText">برای پشتیبانی با ما در تماس شوید.</p>
+</div>
+</main>
+
+<footer>© 2026 Free Data MB Internet</footer>
+
+<script>
+function setLang(lang){
+const fa={
+subtitle:"دنیای اینترنت و خدمات آنلاین",
+welcome:"به سایت ما خوش آمدید!",
+description:"اینجا می‌توانید معلومات بسته‌های اینترنت و خدمات آنلاین را مشاهده کنید.",
+packages:"بسته‌های اینترنت",
+packageText:"معلومات بسته‌ها و پیشنهادهای اینترنتی به‌زودی اضافه می‌شود.",
+free:"اینترنت رایگان",
+freeText:"برای دریافت اینترنت رایگان، پیشنهادها و شرایط اپراتورهای مخابراتی را بررسی کنید.",
+contact:"تماس با ما",
+contactText:"برای پشتیبانی با ما در تماس شوید."
+};
+const en={
+subtitle:"The world of internet and online services",
+welcome:"Welcome to our website!",
+description:"Explore internet packages and online services here.",
+packages:"Internet Packages",
+packageText:"Package information and internet offers will be added soon.",
+free:"Free Internet",
+freeText:"Check telecom operators' offers and eligibility for free internet.",
+contact:"Contact Us",
+contactText:"Contact us for support."
+};
+const data=lang==="fa"?fa:en;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="fa"?"rtl":"ltr";
+Object.keys(data).forEach(id=>{
+document.getElementById(id).textContent=data[id];
+});
+}
+</script>
+</body>
+</html>
