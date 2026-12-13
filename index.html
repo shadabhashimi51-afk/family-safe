@@ -1,66 +1,87 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43"><meta name="description" content="Family Safe family security dashboard">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>Family Safe</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<meta name="description" content="راهنمای بررسی پیشنهادهای اینترنت رایگان از اپراتورهای مخابراتی">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>راهنمای اینترنت رایگان</title>
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fb;--ink:#14263d;--muted:#64748b;--line:#e3eaf2;--white:#fff;--red:#b42318;--green:#16794b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,Arial,sans-serif}
-header{background:var(--navy);color:white;padding:20px max(18px,calc((100% - 850px)/2))}
-.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:14px;background:#1b4e78;display:grid;place-items:center;font-size:25px}
-h1{font-size:22px;margin:0}.sub{color:#d6e4f0;font-size:13px;margin-top:3px}
-main{max-width:850px;margin:auto;padding:16px}.notice{border:1px solid #f1d28a;background:#fff8e6;color:#704b00;padding:13px;border-radius:13px;line-height:1.5;font-size:13px;margin-bottom:15px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:15px}
-.stat span{font-size:11px;color:var(--muted);letter-spacing:.04em}.stat b{display:block;font-size:26px;margin-top:5px}
-.panel{margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 12px}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
-button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 15px;font-weight:650;cursor:pointer;margin-top:10px}
-button.light{background:#e8f0f7;color:#16466b}button.danger{background:#fff0ef;color:var(--red)}
-.item{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item:first-child{border-top:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
-.tag{font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:20px;padding:5px 8px;background:#fff1e8;color:#9a3412;white-space:nowrap}
-.empty{font-size:13px;color:var(--muted);padding:7px 0}.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.actions{display:flex;gap:8px;flex-wrap:wrap}footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 16px 26px}
-@media(min-width:650px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style></head>
+:root{--navy:#102a43;--blue:#1769aa;--bg:#f3f6fb;--ink:#14263d;--muted:#64748b;--line:#e3eaf2;--white:#fff;--gold:#704b00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,Tahoma,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 760px)/2))}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:14px}
+h1{font-size:23px;margin:0}.sub{color:#d6e4f0;font-size:14px;margin-top:5px}
+button{border:0;border-radius:9px;padding:9px 13px;background:#35e0a1;color:#071629;font:inherit;font-weight:650;cursor:pointer}
+main{max-width:760px;margin:24px auto;padding:0 16px}
+.card,.notice{border-radius:15px;padding:20px;margin-bottom:14px}
+.card{background:var(--white);border:1px solid var(--line)}
+.notice{border:1px solid #f1d28a;background:#fff8e6;color:var(--gold);line-height:1.8}
+h2{font-size:19px;margin:0 0 10px}
+p{line-height:1.9;margin:0;color:var(--muted)}
+.card p+p{margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">🛡️</div><div><h1>Family Safe</h1><div class="sub">Family Protection & Security</div></div></div></header>
+<header>
+  <div class="brand">
+    <div><h1 id="title">راهنمای اینترنت رایگان</h1><div class="sub" id="subtitle">اطلاعات عمومی دربارهٔ پیشنهادهای اپراتورها</div></div>
+    <button id="language" type="button" aria-label="Switch language">English</button>
+  </div>
+</header>
 <main>
-<div class="notice"><b>Important:</b> This is an installable, offline dashboard prototype. It does not read, monitor, or forward SMS messages. Use it transparently with adult consent and age-appropriate parental supervision. Never enter passwords, bank details, or one-time codes.</div>
-<div class="stats"><div class="stat"><span>FAMILY MEMBERS</span><b id="memberCount">0</b></div><div class="stat"><span>SECURITY ALERTS</span><b id="alertCount">0</b></div></div>
-<section class="panel"><h2>Family Members</h2>
-<form id="memberForm"><label for="memberName">Member name</label><input id="memberName" maxlength="50" required placeholder="e.g. Alex">
-<label for="memberPhone">Phone number (optional)</label><input id="memberPhone" maxlength="25" placeholder="+93...">
-<button type="submit">Add Member</button></form><div id="members"></div></section>
-<section class="panel"><h2>Security Alerts</h2>
-<form id="alertForm"><label for="alertMember">Family member</label><select id="alertMember"><option value="">Select a member</option></select>
-<label for="alertType">Alert type</label><select id="alertType"><option>Suspicious SMS</option><option>Suspicious phone number</option><option>Dangerous link</option><option>Possible scam</option><option>Threatening message</option><option>Other safety concern</option></select>
-<label for="alertDetails">Details (do not include secrets or verification codes)</label><textarea id="alertDetails" rows="3" maxlength="600" required placeholder="Describe the concern..."></textarea>
-<button type="submit">Save Security Alert</button></form><div id="alerts"></div></section>
-<section class="panel"><h2>Reports & Data</h2><p class="hint">Your records are stored only in this browser on this device. They are not synchronized to another phone or account.</p>
-<div class="actions"><button class="light" id="exportBtn">Export Report</button><button class="danger" id="clearBtn">Clear All Data</button></div></section>
-<section class="panel"><h2>Privacy & Safety</h2><p class="hint">For children under your care, explain the safety rules in an age-appropriate way. For adult family members, obtain their informed consent. This dashboard is not an emergency service and does not provide live device monitoring.</p></section>
-</main><footer>Family Safe • English interface • Offline dashboard</footer>
+  <section class="notice"><strong id="noticeTitle">توجه:</strong> <span id="noticeText">این صفحه فقط اطلاعات عمومی ارائه می‌کند و اینترنت یا بستهٔ رایگان توزیع نمی‌کند. پیشنهادها، شرایط و دسترس‌پذیری به اپراتور و منطقه بستگی دارد.</span></section>
+  <section class="card">
+    <h2 id="offersTitle">چطور پیشنهادها را بررسی کنید؟</h2>
+    <p id="offersText">برای اطلاع از بسته‌های هدیه یا تخفیف‌دار، فقط وب‌سایت، برنامه یا مرکز پشتیبانی رسمی اپراتور مخابراتی خود را بررسی کنید. شرایط و اعتبار پیشنهاد را پیش از فعال‌سازی بخوانید.</p>
+  </section>
+  <section class="card">
+    <h2 id="safetyTitle">از اطلاعات خود محافظت کنید</h2>
+    <p id="safetyText">برای دیدن این اطلاعات نیازی به ثبت‌نام نیست. رمز عبور، کد یک‌بارمصرف، مشخصات بانکی یا اطلاعات ورود را در لینک‌های ناشناس وارد نکنید و برای دریافت «اینترنت رایگان» پول نپردازید.</p>
+  </section>
+</main>
+<footer id="footer">اطلاعات عمومی • بدون فرم ثبت‌نام یا جمع‌آوری اطلاعات</footer>
 <script>
-const $=id=>document.getElementById(id);
-const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}};
-let members=load('family_safe_members'),alerts=load('family_safe_alerts');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('family_safe_members',JSON.stringify(members));localStorage.setItem('family_safe_alerts',JSON.stringify(alerts));render()}
-function render(){
-$('memberCount').textContent=members.length;$('alertCount').textContent=alerts.length;
-$('members').innerHTML=members.length?members.map((m,i)=>`<div class="item"><div><strong>${esc(m.name)}</strong><small>${esc(m.phone||'No phone number')}</small></div><button class="danger" data-remove="${i}">Remove</button></div>`).join():'<p class="empty">No family members added.</p>';
-$('alertMember').innerHTML='<option value="">Select a member</option>'+members.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
-$('alerts').innerHTML=alerts.length?alerts.slice().reverse().map(a=>`<div class="item"><div><strong>${esc(a.type)} — ${esc(a.member)}</strong><small>${esc(a.details)}<br>${esc(a.date)}</small></div><span class="tag">REVIEW</span></div>`).join():'<p class="empty">No security alerts recorded.</p>';
-}
-$('memberForm').addEventListener('submit',e=>{e.preventDefault();members.push({name:$('memberName').value.trim(),phone:$('memberPhone').value.trim()});e.target.reset();save()});
-$('alertForm').addEventListener('submit',e=>{e.preventDefault();let i=$('alertMember').value;if(i===''){alert('Please select a family member.');return}alerts.push({member:members[+i].name,type:$('alertType').value,details:$('alertDetails').value.trim(),date:new Date().toLocaleString()});e.target.reset();save()});
-document.addEventListener('click',e=>{if(e.target.dataset.remove!==undefined){members.splice(+e.target.dataset.remove,1);save()}});
-$('clearBtn').onclick=()=>{if(confirm('Permanently clear all records saved in this browser?')){members=[];alerts=[];save()}};
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({members,alerts,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='family-safe-report.json';a.click();URL.revokeObjectURL(a.href)};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
-</script></body></html>
+const translations={
+  fa:{
+    lang:"fa",dir:"rtl",title:"راهنمای اینترنت رایگان",
+    subtitle:"اطلاعات عمومی دربارهٔ پیشنهادهای اپراتورها",language:"English",
+    noticeTitle:"توجه:",
+    noticeText:"این صفحه فقط اطلاعات عمومی ارائه می‌کند و اینترنت یا بستهٔ رایگان توزیع نمی‌کند. پیشنهادها، شرایط و دسترس‌پذیری به اپراتور و منطقه بستگی دارد.",
+    offersTitle:"چطور پیشنهادها را بررسی کنید؟",
+    offersText:"برای اطلاع از بسته‌های هدیه یا تخفیف‌دار، فقط وب‌سایت، برنامه یا مرکز پشتیبانی رسمی اپراتور مخابراتی خود را بررسی کنید. شرایط و اعتبار پیشنهاد را پیش از فعال‌سازی بخوانید.",
+    safetyTitle:"از اطلاعات خود محافظت کنید",
+    safetyText:"برای دیدن این اطلاعات نیازی به ثبت‌نام نیست. رمز عبور، کد یک‌بارمصرف، مشخصات بانکی یا اطلاعات ورود را در لینک‌های ناشناس وارد نکنید و برای دریافت «اینترنت رایگان» پول نپردازید.",
+    footer:"اطلاعات عمومی • بدون فرم ثبت‌نام یا جمع‌آوری اطلاعات"
+  },
+  en:{
+    lang:"en",dir:"ltr",title:"Free Internet Guide",
+    subtitle:"General information about carrier offers",language:"دری",
+    noticeTitle:"Please note:",
+    noticeText:"This page provides general information only and does not distribute free internet or data packages. Offers, eligibility, and availability depend on your carrier and region.",
+    offersTitle:"How to check for offers",
+    offersText:"For gift data or discounted packages, check only your mobile carrier's official website, app, or support center. Read the terms and expiry date before activating an offer.",
+    safetyTitle:"Protect your information",
+    safetyText:"You do not need to register to read this information. Never enter passwords, one-time codes, banking details, or login information on unknown links, and do not pay to claim 'free internet'.",
+    footer:"General information • No registration or data collection"
+  }
+};
+let language="fa";
+document.getElementById("language").addEventListener("click",()=>{
+  language=language==="fa"?"en":"fa";
+  const text=translations[language];
+  document.documentElement.lang=text.lang;
+  document.documentElement.dir=text.dir;
+  document.title=text.title;
+  for(const [id,value] of Object.entries(text)){
+    if(id!=="lang"&&id!=="dir")document.getElementById(id).textContent=value;
+  }
+  document.getElementById("language").setAttribute("aria-label",text.language);
+});
+</script>
+</body>
+</html>
